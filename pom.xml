@@ -10,6 +10,7 @@
     <packaging>jar</packaging>
 
     <name>ISO2-2026-GrupoB04-Testing-P3</name>
+    <description>Problema 3: recomendaciones de riego para invernaderos</description>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
@@ -34,15 +35,23 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
             </plugin>
-
-            <!-- Ejecuta los tests y genera el informe de Surefire -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
             </plugin>
-
-            <!-- Cobertura de código con Jacoco -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>es.uclm.esi.iso2.riego.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -61,20 +70,6 @@
                         </goals>
                     </execution>
                 </executions>
-            </plugin>
-
-            <!-- Permite ejecutar el programa con: java -jar target/ISO2-2026-GrupoB04-Testing-P3-1.0.0.jar -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>3.4.1</version>
-                <configuration>
-                    <archive>
-                        <manifest>
-                            <mainClass>es.uclm.esi.iso2.riego.Main</mainClass>
-                        </manifest>
-                    </archive>
-                </configuration>
             </plugin>
         </plugins>
     </build>
