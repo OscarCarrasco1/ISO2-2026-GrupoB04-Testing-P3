@@ -4,7 +4,7 @@ Problema 3 (ET.02.04) del segundo trabajo de Ingeniería del Software II.
 
 | Paso | Qué se hace | Pareja |
 |---|---|---|
-| Paso 1 | Implementación del programa (este repositorio, rama `develop`) | Pareja 3 (Alberto, …) |
+| Paso 1 | Implementación del programa (este repositorio, rama `develop`) | Alberto y Álvaro |
 | Paso 2 | Diseño de los casos de prueba (ejercicio teórico) | Óscar y Carla |
 | Paso 3 | Implementación de las pruebas en JUnit (rama `hotfix`) | (por completar) |
 
