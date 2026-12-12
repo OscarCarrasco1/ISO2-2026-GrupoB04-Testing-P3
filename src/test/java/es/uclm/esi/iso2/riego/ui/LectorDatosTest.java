@@ -1,4 +1,4 @@
-﻿package es.uclm.esi.iso2.riego.ui;
+package es.uclm.esi.iso2.riego.ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
