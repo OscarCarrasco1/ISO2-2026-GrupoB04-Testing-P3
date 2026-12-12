@@ -124,5 +124,3 @@ mvn clean test surefire-report:report-only
 start target/site/jacoco/index.html
 start target/reports/surefire.html
 ```
-
-Este documento está listo para copiarse en la wiki del repositorio.
