@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LecturaSensores.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ISO2-2026-GrupoB04-Testing-P3</a> &gt; <a href="index.source.html" class="el_package">es.uclm.esi.iso2.riego.dominio</a> &gt; <span class="el_source">LecturaSensores.java</span></div><h1>LecturaSensores.java</h1><pre class="source lang-java linenums">package es.uclm.esi.iso2.riego.dominio;
+
+import java.time.LocalTime;
+
+import es.uclm.esi.iso2.riego.excepciones.HoraInvalidaException;
+import es.uclm.esi.iso2.riego.excepciones.HumedadInvalidaException;
+import es.uclm.esi.iso2.riego.excepciones.LecturaInvalidaException;
+import es.uclm.esi.iso2.riego.excepciones.TemperaturaInvalidaException;
+
+/**
+ * Datos de entrada del invernadero. Las comprobaciones se hacen en el
+ * constructor a través de los setters, así un objeto LecturaSensores
+ * siempre es válido.
+ */
+public final class LecturaSensores {
+
+    public static final double HUMEDAD_MIN = 0.0;
+    public static final double HUMEDAD_MAX = 100.0;
+    public static final double TEMPERATURA_MIN = -50.0;
+    public static final double TEMPERATURA_MAX = 60.0;
+
+    private double humedad;
+    private double temperatura;
+    private boolean previsionLluvia;
+    private LocalTime hora;
+
+    public LecturaSensores(double humedad, double temperatura, boolean previsionLluvia, LocalTime hora)
+<span class="fc" id="L28">            throws LecturaInvalidaException {</span>
+<span class="fc" id="L29">        setHumedad(humedad);</span>
+<span class="fc" id="L30">        setTemperatura(temperatura);</span>
+<span class="fc" id="L31">        setPrevisionLluvia(previsionLluvia);</span>
+<span class="fc" id="L32">        setHora(hora);</span>
+<span class="fc" id="L33">    }</span>
+
+    public double getHumedad() {
+<span class="fc" id="L36">        return humedad;</span>
+    }
+
+    public void setHumedad(double humedad) throws HumedadInvalidaException {
+<span class="fc bfc" id="L40" title="All 6 branches covered.">        if (Double.isNaN(humedad) || humedad &lt; HUMEDAD_MIN || humedad &gt; HUMEDAD_MAX) {</span>
+<span class="fc" id="L41">            throw new HumedadInvalidaException(</span>
+                    &quot;La humedad debe estar entre &quot; + HUMEDAD_MIN + &quot; y &quot; + HUMEDAD_MAX + &quot; %: &quot; + humedad);
+        }
+<span class="fc" id="L44">        this.humedad = humedad;</span>
+<span class="fc" id="L45">    }</span>
+
+    public double getTemperatura() {
+<span class="fc" id="L48">        return temperatura;</span>
+    }
+
+    public void setTemperatura(double temperatura) throws TemperaturaInvalidaException {
+<span class="fc bfc" id="L52" title="All 6 branches covered.">        if (Double.isNaN(temperatura) || temperatura &lt; TEMPERATURA_MIN || temperatura &gt; TEMPERATURA_MAX) {</span>
+<span class="fc" id="L53">            throw new TemperaturaInvalidaException(</span>
+                    &quot;La temperatura debe estar entre &quot; + TEMPERATURA_MIN + &quot; y &quot; + TEMPERATURA_MAX + &quot; ºC: &quot;
+                            + temperatura);
+        }
+<span class="fc" id="L57">        this.temperatura = temperatura;</span>
+<span class="fc" id="L58">    }</span>
+
+    public boolean isPrevisionLluvia() {
+<span class="fc" id="L61">        return previsionLluvia;</span>
+    }
+
+    public void setPrevisionLluvia(boolean previsionLluvia) {
+<span class="fc" id="L65">        this.previsionLluvia = previsionLluvia;</span>
+<span class="fc" id="L66">    }</span>
+
+    public LocalTime getHora() {
+<span class="fc" id="L69">        return hora;</span>
+    }
+
+    public void setHora(LocalTime hora) throws HoraInvalidaException {
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        if (hora == null) {</span>
+<span class="fc" id="L74">            throw new HoraInvalidaException(&quot;La hora no puede ser nula&quot;);</span>
+        }
+<span class="fc" id="L76">        this.hora = hora;</span>
+<span class="fc" id="L77">    }</span>
+
+    @Override
+    public String toString() {
+<span class="fc" id="L81">        return &quot;LecturaSensores[humedad=&quot; + humedad + &quot;%, temperatura=&quot; + temperatura + &quot;ºC, lluvia=&quot;</span>
+                + previsionLluvia + &quot;, hora=&quot; + hora + &quot;]&quot;;
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
