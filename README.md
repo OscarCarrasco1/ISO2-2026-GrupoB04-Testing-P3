@@ -15,7 +15,7 @@ mvn clean package
 java -jar target/ISO2-2026-GrupoB04-Testing-P3-1.0.0.jar
 ```
 
-`mvn test` ejecuta las pruebas con Surefire y genera el informe de Jacoco en `target/site/jacoco/index.html`. `mvn surefire-report:report` genera el informe HTML de Surefire. El proyecto usa Java 17 y JUnit 5, y la carpeta `src/test/java` está vacía para la pareja del Paso 3.
+`mvn test` ejecuta las pruebas con Surefire y genera el informe de Jacoco en `target/site/jacoco/index.html`. `mvn surefire-report:report` genera el informe HTML de Surefire. El proyecto usa Java 17 y JUnit 5, y las pruebas están en `src/test/java` (292 tests, sin fallos). Los informes generados se guardan en la carpeta `informes`.
 
 ## Estructura
 
