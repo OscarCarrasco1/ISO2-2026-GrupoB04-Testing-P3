@@ -3,6 +3,7 @@ package es.uclm.esi.iso2.riego.ui;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.Locale;
 
 import es.uclm.esi.iso2.riego.excepciones.HoraInvalidaException;
@@ -14,15 +15,20 @@ import es.uclm.esi.iso2.riego.excepciones.LecturaInvalidaException;
  */
 public class LectorDatos {
 
-    private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("H:mm");
+    private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("H:mm")
+            .withResolverStyle(ResolverStyle.STRICT);
 
     /** Admite coma o punto decimal ("12,5" o "12.5"). */
     public double leerDecimal(String texto, String campo) throws LecturaInvalidaException {
         if (texto == null || texto.isBlank()) {
             throw new LecturaInvalidaException("El campo " + campo + " es obligatorio");
         }
+        String limpio = texto.trim().replace(',', '.');
+        if (limpio.endsWith("d") || limpio.endsWith("D") || limpio.endsWith("f") || limpio.endsWith("F")) {
+            throw new LecturaInvalidaException("El campo " + campo + " debe ser numérico: " + texto);
+        }
         try {
-            return Double.parseDouble(texto.trim().replace(',', '.'));
+            return Double.parseDouble(limpio);
         } catch (NumberFormatException e) {
             throw new LecturaInvalidaException("El campo " + campo + " debe ser numérico: " + texto);
         }

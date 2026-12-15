@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecomendadorRiego.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ISO2-2026-GrupoB04-Testing-P3</a> &gt; <a href="index.source.html" class="el_package">es.uclm.esi.iso2.riego.dominio</a> &gt; <span class="el_source">RecomendadorRiego.java</span></div><h1>RecomendadorRiego.java</h1><pre class="source lang-java linenums">package es.uclm.esi.iso2.riego.dominio;
+
+import java.time.LocalTime;
+
+/**
+ * Implementación de las reglas de negocio del riego.
+ * El orden de evaluación (prioridad) está justificado en el README.
+ */
+<span class="fc" id="L9">public class RecomendadorRiego implements IRecomendadorRiego {</span>
+
+    public static final double HUMEDAD_CRITICA = 10.0;
+    public static final double HUMEDAD_BAJA = 20.0;
+    public static final double HUMEDAD_MEDIA = 40.0;
+    public static final double HUMEDAD_ALTA = 60.0;
+    public static final double TEMPERATURA_CALOR = 25.0;
+    public static final double TEMPERATURA_HELADA = 5.0;
+<span class="fc" id="L17">    public static final LocalTime INICIO_INSOLACION = LocalTime.of(12, 0);</span>
+<span class="fc" id="L18">    public static final LocalTime FIN_INSOLACION = LocalTime.of(16, 0);</span>
+
+    @Override
+    public Recomendacion recomendar(LecturaSensores lectura) {
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        if (lectura == null) {</span>
+<span class="fc" id="L23">            throw new IllegalArgumentException(&quot;La lectura no puede ser nula&quot;);</span>
+        }
+<span class="fc" id="L25">        double humedad = lectura.getHumedad();</span>
+<span class="fc" id="L26">        double temperatura = lectura.getTemperatura();</span>
+<span class="fc" id="L27">        boolean lluvia = lectura.isPrevisionLluvia();</span>
+<span class="fc" id="L28">        boolean insolacion = esFranjaInsolacion(lectura.getHora());</span>
+
+        // 1. Seguridad: riesgo de congelación de raíces.
+<span class="fc bfc" id="L31" title="All 4 branches covered.">        if (humedad &gt; HUMEDAD_ALTA &amp;&amp; temperatura &lt; TEMPERATURA_HELADA) {</span>
+<span class="fc" id="L32">            return Recomendacion.DRENAJE_EMERGENCIA;</span>
+        }
+        // 2. Lluvia inminente con suelo no saturado: no se riega.
+<span class="fc bfc" id="L35" title="All 4 branches covered.">        if (lluvia &amp;&amp; humedad &lt; HUMEDAD_MEDIA) {</span>
+<span class="fc" id="L36">            return Recomendacion.NO_REGAR;</span>
+        }
+        // 3. Excepción de la franja de insolación: humedad crítica.
+<span class="fc bfc" id="L39" title="All 4 branches covered.">        if (insolacion &amp;&amp; humedad &lt; HUMEDAD_CRITICA) {</span>
+<span class="fc" id="L40">            return Recomendacion.RIEGO_CRITICO;</span>
+        }
+        // 4. Reglas de riego normales.
+        // En Riego Intenso no se comprueba !lluvia: si llegamos aquí con humedad &lt; 20
+        // y lluvia, ya habríamos devuelto NO_REGAR en la regla 2 (la condición sería
+        // siempre cierta y haría imposible la cobertura MC/DC).
+<span class="fc" id="L46">        Recomendacion riego = Recomendacion.SIN_ACCION;</span>
+<span class="fc bfc" id="L47" title="All 4 branches covered.">        if (humedad &lt; HUMEDAD_BAJA &amp;&amp; temperatura &gt; TEMPERATURA_CALOR) {</span>
+<span class="fc" id="L48">            riego = Recomendacion.RIEGO_INTENSO;</span>
+<span class="fc bfc" id="L49" title="All 8 branches covered.">        } else if (humedad &gt;= HUMEDAD_BAJA &amp;&amp; humedad &lt;= HUMEDAD_MEDIA &amp;&amp; temperatura &gt; TEMPERATURA_CALOR</span>
+                &amp;&amp; !lluvia) {
+<span class="fc" id="L51">            riego = Recomendacion.RIEGO_LIGERO;</span>
+        }
+        // 5. En la franja de insolación se pospone cualquier riego.
+<span class="fc bfc" id="L54" title="All 4 branches covered.">        if (insolacion &amp;&amp; riego.esRiego()) {</span>
+<span class="fc" id="L55">            return Recomendacion.POSPONER_RIEGO;</span>
+        }
+<span class="fc" id="L57">        return riego;</span>
+    }
+
+    /**
+     * Franja de máxima insolación: de 12:00 a 16:00, ambos extremos incluidos.
+     */
+    public static boolean esFranjaInsolacion(LocalTime hora) {
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        if (hora == null) {</span>
+<span class="fc" id="L65">            throw new IllegalArgumentException(&quot;La hora no puede ser nula&quot;);</span>
+        }
+<span class="fc bfc" id="L67" title="All 4 branches covered.">        return !hora.isBefore(INICIO_INSOLACION) &amp;&amp; !hora.isAfter(FIN_INSOLACION);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

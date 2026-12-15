@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.excepciones,LecturaInvalidaException,0,4,0,0,0,2,0,1,0,1
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.excepciones,TemperaturaInvalidaException,0,4,0,0,0,2,0,1,0,1
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.excepciones,HoraInvalidaException,0,4,0,0,0,2,0,1,0,1
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.excepciones,HumedadInvalidaException,0,4,0,0,0,2,0,1,0,1
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.dominio,RecomendadorRiego,0,115,0,36,0,26,0,22,0,4
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.dominio,LecturaSensores,0,95,0,14,0,25,0,17,0,10
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.dominio,Recomendacion,0,73,0,4,0,13,0,6,0,4
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego,Main,3,11,0,0,1,2,1,1,1,1
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.ui,Consola,7,37,0,0,2,11,0,4,0,4
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.ui,ControladorRiego,0,114,0,4,0,28,0,6,0,4
+ISO2-2026-GrupoB04-Testing-P3,es.uclm.esi.iso2.riego.ui,LectorDatos,0,112,3,18,0,22,3,13,0,5

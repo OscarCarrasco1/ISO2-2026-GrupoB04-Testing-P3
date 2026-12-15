@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LectorDatos.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ISO2-2026-GrupoB04-Testing-P3</a> &gt; <a href="index.source.html" class="el_package">es.uclm.esi.iso2.riego.ui</a> &gt; <span class="el_source">LectorDatos.java</span></div><h1>LectorDatos.java</h1><pre class="source lang-java linenums">package es.uclm.esi.iso2.riego.ui;
+
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+import java.util.Locale;
+
+import es.uclm.esi.iso2.riego.excepciones.HoraInvalidaException;
+import es.uclm.esi.iso2.riego.excepciones.LecturaInvalidaException;
+
+/**
+ * Convierte el texto introducido por el usuario a los tipos del dominio.
+ * Los formatos incorrectos se notifican con excepciones.
+ */
+<span class="fc" id="L16">public class LectorDatos {</span>
+
+<span class="fc" id="L18">    private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern(&quot;H:mm&quot;)</span>
+<span class="fc" id="L19">            .withResolverStyle(ResolverStyle.STRICT);</span>
+
+    /** Admite coma o punto decimal (&quot;12,5&quot; o &quot;12.5&quot;). */
+    public double leerDecimal(String texto, String campo) throws LecturaInvalidaException {
+<span class="fc bfc" id="L23" title="All 4 branches covered.">        if (texto == null || texto.isBlank()) {</span>
+<span class="fc" id="L24">            throw new LecturaInvalidaException(&quot;El campo &quot; + campo + &quot; es obligatorio&quot;);</span>
+        }
+<span class="fc" id="L26">        String limpio = texto.trim().replace(',', '.');</span>
+<span class="pc bpc" id="L27" title="3 of 8 branches missed.">        if (limpio.endsWith(&quot;d&quot;) || limpio.endsWith(&quot;D&quot;) || limpio.endsWith(&quot;f&quot;) || limpio.endsWith(&quot;F&quot;)) {</span>
+<span class="fc" id="L28">            throw new LecturaInvalidaException(&quot;El campo &quot; + campo + &quot; debe ser numérico: &quot; + texto);</span>
+        }
+        try {
+<span class="fc" id="L31">            return Double.parseDouble(limpio);</span>
+<span class="fc" id="L32">        } catch (NumberFormatException e) {</span>
+<span class="fc" id="L33">            throw new LecturaInvalidaException(&quot;El campo &quot; + campo + &quot; debe ser numérico: &quot; + texto);</span>
+        }
+    }
+
+    /** Admite s/si/sí/n/no (sin distinguir mayúsculas). */
+    public boolean leerSiNo(String texto, String campo) throws LecturaInvalidaException {
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (texto == null) {</span>
+<span class="fc" id="L40">            throw new LecturaInvalidaException(&quot;El campo &quot; + campo + &quot; es obligatorio&quot;);</span>
+        }
+<span class="fc bfc" id="L42" title="All 3 branches covered.">        switch (texto.trim().toLowerCase(Locale.ROOT)) {</span>
+            case &quot;s&quot;:
+            case &quot;si&quot;:
+            case &quot;sí&quot;:
+<span class="fc" id="L46">                return true;</span>
+            case &quot;n&quot;:
+            case &quot;no&quot;:
+<span class="fc" id="L49">                return false;</span>
+            default:
+<span class="fc" id="L51">                throw new LecturaInvalidaException(&quot;El campo &quot; + campo + &quot; debe ser S o N: &quot; + texto);</span>
+        }
+    }
+
+    /** Formato H:mm o HH:mm (por ejemplo 9:30 o 13:05). */
+    public LocalTime leerHora(String texto) throws HoraInvalidaException {
+<span class="fc bfc" id="L57" title="All 4 branches covered.">        if (texto == null || texto.isBlank()) {</span>
+<span class="fc" id="L58">            throw new HoraInvalidaException(&quot;La hora es obligatoria&quot;);</span>
+        }
+        try {
+<span class="fc" id="L61">            return LocalTime.parse(texto.trim(), FORMATO_HORA);</span>
+<span class="fc" id="L62">        } catch (DateTimeParseException e) {</span>
+<span class="fc" id="L63">            throw new HoraInvalidaException(&quot;La hora debe tener formato HH:mm: &quot; + texto);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
